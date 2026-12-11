@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Zeus va in pensione — Print &amp; Play</title>
+<style>
+  @page { size: A4; margin: 0; }
+  @page orizzontale { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #2a2118; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #ddd; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+
+  .page { width: 210mm; height: 297mm; background: #fff; position: relative; overflow: hidden;
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          break-after: page; margin: 0 auto; }
+  .page.land { page: orizzontale; width: 297mm; height: 210mm; }
+  .pfoot { position: absolute; bottom: 6mm; left: 0; right: 0; text-align: center; font-size: 7.5pt; color: #8a7d6b; }
+  .phead { position: absolute; top: 6mm; left: 0; right: 0; text-align: center; font-size: 8pt; color: #8a7d6b; letter-spacing: .08em; text-transform: uppercase; }
+  @media screen { .page { margin: 8mm auto; box-shadow: 0 1mm 4mm rgba(0,0,0,.25); } }
+
+  svg.ico { display: inline-block; vertical-align: middle; flex: none; }
+
+  /* ---------- griglia carte ---------- */
+  .grid9 { display: grid; grid-template-columns: repeat(3, 63mm); grid-auto-rows: 88mm; }
+  .card { width: 63mm; height: 88mm; border: .25mm solid #9a8f80; position: relative; overflow: hidden;
+          display: flex; flex-direction: column; align-items: center; background: #fffdf7; }
+  .card.empty { border-color: transparent; background: none; }
+  .band { width: 100%; height: 9mm; display: flex; justify-content: space-between; align-items: center; padding: 0 3.5mm;
+          font-size: 6.8pt; font-weight: 700; letter-spacing: .14em; color: #fff; flex: none; }
+  .meander { width: 100%; height: 2.2mm; flex: none; background:
+     repeating-linear-gradient(90deg, transparent 0 1.2mm, rgba(255,255,255,.55) 1.2mm 1.6mm); }
+  .ctitle { font-family: Georgia, serif; font-weight: 700; font-size: 10.5pt; text-align: center; margin: 3.2mm 3mm 1mm; line-height: 1.15; }
+  .csub { font-family: Georgia, serif; font-style: italic; font-size: 7.5pt; color: #6a5d4c; text-align: center; margin: 0 3mm; }
+  .rich { font-family: Georgia, serif; font-style: italic; font-size: 8.2pt; text-align: center; margin: 1.5mm 4mm 0; line-height: 1.25; color: #4a3d2c; }
+  .lbl { font-size: 5.8pt; letter-spacing: .14em; text-transform: uppercase; color: #8a7d6b; margin-top: 3mm; }
+  .req { display: flex; gap: 1.6mm; justify-content: center; margin-top: 1.2mm; }
+  .reqtxt { font-size: 6.5pt; color: #6a5d4c; margin-top: .8mm; }
+  .premio { margin-top: auto; margin-bottom: 3.5mm; display: flex; align-items: center; gap: 1.5mm; }
+  .premio b { font-family: Georgia, serif; font-size: 17pt; }
+  .premio span { font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: #6a5d4c; }
+  .stella { display: flex; align-items: center; gap: 1mm; margin-left: 2.5mm; padding-left: 2.5mm; border-left: .3mm solid #d8ccb6; font-size: 6.5pt; font-weight: 700; color: #9a6b00; }
+  .ctext { font-size: 9pt; line-height: 1.35; text-align: center; margin: 0 4.5mm; }
+  .mid { margin: auto 0; display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .emblem { margin-top: 3mm; opacity: .3; }
+  .penal { margin: auto 3mm 2mm; align-self: stretch; border: .3mm solid #a23232; background: #fbeaea; border-radius: 2mm; padding: 1.6mm 2mm; font-size: 8.2pt; line-height: 1.3; text-align: center; }
+  .penal b { display: block; font-size: 5.8pt; letter-spacing: .12em; text-transform: uppercase; color: #a23232; margin-bottom: .6mm; }
+  .chips { display: flex; gap: 2mm; margin-top: 2.5mm; align-items: center; }
+  .chip { font-size: 6.8pt; border: .25mm solid #b8a98f; border-radius: 3mm; padding: .7mm 2.2mm; background: #fff; display: flex; align-items: center; gap: 1mm; }
+  .cardfoot { margin-top: auto; margin-bottom: 3mm; padding: 0 3mm; text-align: center; font-size: 5.8pt; color: #8a7d6b; letter-spacing: .06em; text-transform: uppercase; }
+
+  .prg { background: #fffaf0; } .prg .band { background: #8b6b3d; }
+  .eris { background: #f8f4fb; } .eris .band { background: #3b1f4a; }
+  .eris.min .band { background: #7a1f1f; }
+  .cam { background: #fffbea; } .cam .band { background: #a67c00; }
+  .aiu { background: #f4f7fb; } .aiu .band { background: #34495e; }
+
+  /* retro */
+  .back { padding: 2.5mm; }
+  .bframe { width: 100%; height: 100%; border: .6mm solid; border-radius: 2.5mm; display: flex; flex-direction: column; align-items: center; padding: 3mm 3.5mm; }
+  .btype { font-size: 6pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .bt { font-family: Georgia, serif; font-size: 12pt; font-weight: 700; margin: 2mm 0 1mm; }
+  .bs { font-family: Georgia, serif; font-size: 8.8pt; line-height: 1.38; text-align: center; margin-top: 2mm; }
+  .bref { margin-top: auto; font-size: 6.2pt; color: #8a7d6b; text-align: center; }
+  .back.prg .bframe { border-color: #8b6b3d; color: #3d2e1a; } .back.prg .btype { color: #8b6b3d; }
+  .back.eris .bframe { border-color: #3b1f4a; } .back.eris .btype { color: #3b1f4a; }
+  .back.cam .bframe { border-color: #a67c00; } .back.cam .btype { color: #a67c00; }
+  .back.aiu .bframe { border-color: #34495e; }
+
+  .lines { width: 100%; margin-top: 2mm; }
+  .lines div { border-bottom: .25mm solid #c9bca6; height: 5.2mm; }
+  .slot { width: 10mm; height: 10mm; border: .3mm dashed #9a8f80; border-radius: 50%; }
+
+  .aiuto ol { margin: 2mm 3mm 0 7mm; padding: 0; font-size: 6.9pt; line-height: 1.28; }
+  .aiuto ol li { margin-bottom: 1mm; }
+  .aiuto .nota { font-size: 6.4pt; margin: auto 3mm 3mm; text-align: center; color: #34495e; }
+  .domrow { display: flex; align-items: center; gap: 1.8mm; width: 100%; padding: 0 1mm; margin-top: 1.6mm; font-size: 6.8pt; line-height: 1.2; }
+  .domrow b { display: block; font-size: 7.2pt; }
+
+  /* ---------- schede dei ---------- */
+  .grid4 { display: grid; grid-template-columns: repeat(2, 95mm); grid-auto-rows: 135mm; }
+  .scheda { width: 95mm; height: 135mm; border: .25mm solid #9a8f80; display: flex; flex-direction: column; overflow: hidden; background: #fffdf7; position: relative; }
+  .shead { color: #fff; padding: 3.2mm 4mm 2.6mm; position: relative; }
+  .shead .nm { font-family: Georgia, serif; font-size: 19pt; font-weight: 700; letter-spacing: .04em; }
+  .shead .tt { font-family: Georgia, serif; font-style: italic; font-size: 8.5pt; opacity: .95; }
+  .shead .dom { position: absolute; right: 3.5mm; top: 3.5mm; display: flex; gap: 1.2mm; }
+  .sbody { padding: 2mm 3.5mm 0; display: flex; flex-direction: column; gap: 1.8mm; flex: 1; }
+  .sdom { font-size: 7pt; color: #6a5d4c; }
+  .blk { border-radius: 2mm; padding: 2mm 2.6mm; font-size: 8.4pt; line-height: 1.32; }
+  .blk h4 { margin: 0 0 .8mm; font-size: 6.3pt; letter-spacing: .14em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+  .blk h4 em { font-style: normal; font-family: Georgia, serif; font-size: 8.6pt; letter-spacing: 0; text-transform: none; }
+  .blk.pot { border: .35mm solid; background: #fff; display: flex; gap: 2mm; }
+  .blk.pot .ptxt { flex: 1; }
+  .blk.pot .ptok { width: 13mm; height: 13mm; border: .3mm dashed #9a8f80; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 4.8pt; color: #8a7d6b; line-height: 1.1; align-self: center; }
+  .blk.vir { background: #eef6ee; }
+  .blk.viz { background: #f9ecec; }
+  .blk.viz .bat { font-family: Georgia, serif; font-style: italic; margin-top: .8mm; }
+  .blk.sap { background: #f3eee2; margin-top: auto; margin-bottom: 3mm; font-family: Georgia, serif; font-size: 8pt; }
+  .meta { font-size: 6.5pt; color: #6a5d4c; font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+  /* ---------- plancia ---------- */
+  .plancia { width: 281mm; height: 194mm; border: .6mm solid #8b6b3d; border-radius: 3mm; padding: 5mm 6mm; display: flex; flex-direction: column; gap: 4mm; background: #fffaf0; }
+  .ptitle { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .4mm solid #8b6b3d; padding-bottom: 2mm; }
+  .ptitle h1 { font-family: Georgia, serif; margin: 0; font-size: 22pt; letter-spacing: .12em; color: #5b4423; }
+  .ptitle span { font-size: 8pt; color: #8a7d6b; }
+  .sec h3 { margin: 0 0 1.5mm; font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; color: #8b6b3d; }
+  .track { display: flex; gap: 2.4mm; align-items: flex-start; }
+  .tcell { display: flex; flex-direction: column; align-items: center; width: 16.8mm; }
+  .tcirc { width: 14mm; height: 14mm; border-radius: 50%; border: .5mm solid #8b6b3d; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 13pt; font-weight: 700; background: #fff; }
+  .tcell small { font-size: 6pt; color: #6a5d4c; margin-top: .8mm; text-align: center; line-height: 1.15; }
+  .cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .stag { border: .35mm solid #b8a98f; border-radius: 2mm; padding: 2mm; background: #fff; }
+  .stag b { font-family: Georgia, serif; font-size: 10pt; }
+  .stag .tn { display: flex; gap: 2mm; margin: 1.5mm 0; }
+  .stag .tn div { width: 12mm; height: 12mm; border: .4mm solid #8b6b3d; border-radius: 1.5mm; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 12pt; font-weight: 700; }
+  .stag p { margin: 0; font-size: 7.2pt; line-height: 1.25; }
+  .bottom { display: flex; gap: 4mm; flex: 1; }
+  .outline { width: 63mm; height: 88mm; border: .5mm dashed #7a1f1f; border-radius: 2mm; display: flex; align-items: center; justify-content: center; text-align: center; font-family: Georgia, serif; color: #7a1f1f; font-size: 10pt; background: #fbf3f3; }
+  .riposo { width: 66mm; height: 88mm; border: .5mm dashed #2c7a7b; border-radius: 2mm; background: #eef8f8; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #1f5f60; }
+  .riposo b { font-family: Georgia, serif; font-size: 16pt; }
+  .agora { flex: 1; font-size: 7.6pt; line-height: 1.35; border: .35mm solid #b8a98f; border-radius: 2mm; padding: 3mm; background: #fff; }
+  .agora h3 { margin-top: 0; }
+
+  /* ---------- segnalini ---------- */
+  .tokgrid { display: grid; grid-template-columns: repeat(9, 21mm); grid-auto-rows: 21mm; }
+  .tok { width: 21mm; height: 21mm; display: flex; align-items: center; justify-content: center; }
+  .tok > div { width: 19mm; height: 19mm; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-weight: 700; border: .25mm solid rgba(0,0,0,.35); text-align: center; line-height: 1; }
+  .tok .v { font-family: Georgia, serif; font-size: 13pt; }
+  .tok .l { font-size: 5pt; letter-spacing: .08em; text-transform: uppercase; margin-top: .6mm; }
+
+  /* ---------- pedine ---------- */
+  .tents { display: grid; grid-template-columns: repeat(4, 45mm); grid-auto-rows: 60mm; }
+  .tent { width: 45mm; height: 60mm; border: .25mm solid #9a8f80; display: flex; flex-direction: column; }
+  .tent .half { height: 30mm; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+  .tent .half.up { transform: rotate(180deg); border-top: .3mm dashed rgba(255,255,255,.9); }
+  .tent .half .ics { display: flex; gap: 1mm; margin-top: 1.5mm; }
+  .tent .half .ini { font-family: Georgia, serif; font-size: 20pt; font-weight: 700; line-height: 1; }
+  .tent .half .nm { font-family: Georgia, serif; font-size: 12pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .segn { display: flex; gap: 0; margin-top: 6mm; }
+  .segn div { width: 20mm; height: 20mm; border: .25mm solid #9a8f80; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 16pt; font-weight: 700; color: #5b4423; background: #fffaf0; }
+  .segn div small { font-family: "Segoe UI", Arial, sans-serif; font-size: 5pt; letter-spacing: .1em; font-weight: 400; }
+
+  /* ---------- copertina ---------- */
+  .cover { width: 174mm; }
+  .cover h1 { font-family: Georgia, serif; font-size: 34pt; text-align: center; margin: 0; color: #5b4423; letter-spacing: .04em; }
+  .cover .sub { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 12pt; color: #6a5d4c; margin: 2mm 0 6mm; }
+  .cover .facts { display: flex; justify-content: center; gap: 6mm; font-size: 9pt; margin-bottom: 7mm; }
+  .cover .facts span { border: .3mm solid #b8a98f; border-radius: 4mm; padding: 1mm 3.5mm; }
+  .cover h2 { font-family: Georgia, serif; font-size: 13pt; margin: 6mm 0 2mm; color: #5b4423; border-bottom: .3mm solid #d8ccb6; padding-bottom: 1mm; }
+  .cover p, .cover li { font-size: 9.5pt; line-height: 1.45; }
+  .cover ul, .cover ol { margin: 0; padding-left: 6mm; }
+  .cover table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .cover td { border-bottom: .25mm solid #e5dccb; padding: 1.2mm 1mm; vertical-align: top; }
+  .cover td:first-child { width: 22mm; color: #8a7d6b; }
+  .cover .domicons { display: flex; justify-content: center; gap: 5mm; margin: 2mm 0 0; }
+  .cover .domicons div { display: flex; flex-direction: column; align-items: center; font-size: 7.5pt; gap: 1mm; }
+
+  /* ---------- regolamento: due colonne, impaginato da solo ---------- */
+  .reg { width: 182mm; height: 263mm; column-count: 2; column-gap: 8mm; column-fill: auto; font-size: 9pt; line-height: 1.36; }
+  .reg .blocco { break-inside: avoid; }
+  .reg h1 { font-family: Georgia, serif; font-size: 20pt; color: #5b4423; margin: 0 0 1mm; line-height: 1.1; }
+  .reg h2 { font-family: Georgia, serif; font-size: 12.5pt; color: #5b4423; margin: 3.5mm 0 1.2mm; border-bottom: .3mm solid #d8ccb6; padding-bottom: .6mm; }
+  .reg p { margin: 0 0 1.6mm; }
+  .reg ul, .reg ol { margin: 0 0 1.6mm; padding-left: 5mm; }
+  .reg li { margin-bottom: .8mm; }
+  .reg table { width: 100%; border-collapse: collapse; font-size: 8pt; line-height: 1.25; margin: 0 0 2mm; }
+  .reg th { text-align: left; font-size: 6.5pt; letter-spacing: .08em; text-transform: uppercase; color: #8b6b3d; border-bottom: .35mm solid #b8a98f; padding: .8mm 1mm; }
+  .reg td { border-bottom: .25mm solid #e5dccb; padding: .8mm 1mm; vertical-align: top; }
+  .reg td.n { text-align: center; white-space: nowrap; }
+  .reg .zeus { font-family: Georgia, serif; font-style: italic; background: #f3eee2; border-radius: 2mm; padding: 1.6mm 2.4mm; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="dati.js"></script>
+<script src="icone.js"></script>
+<script>
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+/* ---------------- pagine ---------------- */
+const pagine = [];
+const page = (inner, { head = "", foot = "", land = false } = {}) =>
+  pagine.push(`<section class="page${land ? " land" : ""}">${head ? `<div class="phead">${head}</div>` : ""}${inner}${foot ? `<div class="pfoot">${foot}</div>` : ""}</section>`);
+
+/* ---------------- carte ---------------- */
+function prgFront(p) {
+  return `<div class="card prg"><div class="band"><span>PREGHIERA</span><span>n. ${p.n}</span></div>
+    <div class="ctitle">${esc(p.chi)}</div>
+    <div class="rich">«${esc(p.richiesta)}»</div>
+    <div class="mid"><div class="lbl" style="margin-top:0">Requisito</div>
+    <div class="req">${p.req.map(k => icon(k, 12.5)).join("")}</div>
+    <div class="reqtxt">${p.req.map(k => DOMINI[k].nome).join(" · ")}</div></div>
+    <div class="premio" style="margin-top:0">${icon("fede", 11)}<b>${p.fede}</b><span>Fede</span>
+      ${p.stella ? `<div class="stella">${icon("stella", 6.5)}<span>+1 CAMEO</span></div>` : ""}</div></div>`;
+}
+function erisFront(e) {
+  const min = e.tipo === "Minaccia";
+  return `<div class="card eris${min ? " min" : ""}"><div class="band"><span>ERIS</span><span>${e.tipo.toUpperCase()}</span></div>
+    <div class="ctitle">${esc(e.nome)}</div>
+    ${min ? `<div class="lbl">Per sconfiggerla</div><div class="req">${e.req.map(k => icon(k, 12)).join("")}</div>
+             <div class="reqtxt">${e.req.map(k => DOMINI[k].nome).join(" · ")}</div>
+             <div class="penal"><b>A ogni Tramonto</b>${esc(e.testo)}</div>
+             <div class="cardfoot" style="margin-top:0">Sconfitta: +1 Armonia · ai difensori 2 Fede e 1 Cameo</div>`
+          : `<div class="mid"><div class="ctext">${esc(e.testo)}</div><div class="emblem">${icon("vizio", 12)}</div></div><div class="cardfoot" style="margin-top:0">${e.tipo === "Dispetto" ? "Si applica subito" : "Scena di vita quotidiana"}</div>`}
+  </div>`;
+}
+function camFront(c) {
+  return `<div class="card cam"><div class="band"><span>CAMEO</span><span>UNA VOLTA SOLA</span></div>
+    <div class="ctitle">${esc(c.nome)}</div><div class="csub">${esc(c.titolo)}</div>
+    <div class="chips"><div class="chip">Fase: <b>${c.fase}</b></div>
+      <div class="chip">${icon("ambrosia", 3.6)} ${c.costo ? `<b>${c.costo}</b> Ambrosia` : "gratis"}</div></div>
+    <div class="mid"><div class="ctext" style="font-size:9.6pt">${esc(c.testo)}</div><div class="emblem">${icon("stella", 12)}</div></div>
+    <div class="cardfoot" style="margin-top:0">Poi scartala</div></div>`;
+}
+function retro(cls, tipo, sapevi, ref) {
+  return `<div class="card back ${cls}"><div class="bframe"><div class="btype">${tipo}</div>
+    <div class="bt">Lo sapevi?</div><div class="bs">${esc(sapevi)}</div><div class="bref">${esc(ref)}</div></div></div>`;
+}
+function aiutoFront() {
+  return `<div class="card aiu aiuto"><div class="band"><span>AIUTO</span><span>IL TURNO</span></div>
+    <ol>
+      <li><b>Alba:</b> pesca e applica una carta Eris.</li>
+      <li><b>Agorà:</b> riempi gli spazi vuoti con nuove Preghiere.</li>
+      <li><b>Consiglio:</b> chi ha meno Fede piazza per primo: Preghiera, Minaccia o Riposo.</li>
+      <li><b>Miracoli:</b> somma la forza: +1 per Ambrosia nei tuoi domini, 2 Ambrosia per 1 forza negli altri. Da solo prendi tutta la Fede; insieme metà a testa (per eccesso) e +1 Armonia. Riposo: +2 Ambrosia.</li>
+      <li><b>Tramonto:</b> le Preghiere con Pazienza se ne vanno (−1 Armonia), le altre la ricevono. Le Minacce colpiscono. +1 Ambrosia (max 6).</li>
+    </ol>
+    <div class="nota">Cedere a un vizio: +1 segnalino Vizio e −1 Armonia.<br><b>Armonia a 0: vince Eris.</b></div></div>`;
+}
+function aiutoBack() {
+  const chi = k => DEI.filter(d => d.domini.includes(k)).map(d => d.nome + (d.domini[0] === d.domini[1] ? " ×2" : "")).join(", ");
+  return `<div class="card back aiu"><div class="bframe" style="padding:2.5mm 2.5mm">
+    <div class="btype" style="color:#34495e">Aiuto</div><div class="bt" style="margin:1mm 0 0">I sei domini</div>
+    ${Object.keys(DOMINI).map(k => `<div class="domrow">${icon(k, 7)}<div><b>${DOMINI[k].nome} · ${DOMINI[k].dominio}</b>${chi(k)}</div></div>`).join("")}
+    </div></div>`;
+}
+function prgVuota() {
+  return `<div class="card prg"><div class="band"><span>PREGHIERA</span><span>INVENTALA TU</span></div>
+    <div class="lbl" style="margin-top:3mm">Chi prega</div><div class="lines" style="padding:0 4mm"><div></div></div>
+    <div class="lbl">Richiesta</div><div class="lines" style="padding:0 4mm"><div></div><div></div></div>
+    <div class="lbl">Requisito</div><div class="req"><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+    <div class="premio">${icon("fede", 11)}<b>__</b><span>Fede</span></div></div>`;
+}
+function camVuota() {
+  return `<div class="card cam"><div class="band"><span>CAMEO</span><span>INVENTALO TU</span></div>
+    <div class="lbl" style="margin-top:3mm">Personaggio</div><div class="lines" style="padding:0 4mm"><div></div></div>
+    <div class="chips"><div class="chip">Fase: ______</div><div class="chip">${icon("ambrosia", 3.6)} __</div></div>
+    <div class="lbl">Effetto</div><div class="lines" style="padding:0 4mm"><div></div><div></div><div></div></div>
+    <div class="cardfoot">Poi scartala</div></div>`;
+}
+function retroVuoto(cls, tipo) {
+  return `<div class="card back ${cls}"><div class="bframe"><div class="btype">${tipo}</div><div class="bt">Lo sapevi?</div>
+    <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="bref">Scrivi un fatto vero del mito</div></div></div>`;
+}
+
+/* fronti e retri: nel retro ogni riga è specchiata, per la stampa fronte-retro sul lato lungo */
+function fogliCarte(coppie, nome) {
+  const fogli = Math.ceil(coppie.length / 9);
+  for (let f = 0; f < fogli; f++) {
+    const gruppo = coppie.slice(f * 9, f * 9 + 9);
+    while (gruppo.length < 9) gruppo.push(null);
+    const vuota = `<div class="card empty"></div>`;
+    const fronti = gruppo.map(c => c ? c[0] : vuota).join("");
+    const retri = [0, 1, 2].map(r => gruppo.slice(r * 3, r * 3 + 3).reverse().map(c => c ? c[1] : vuota).join("")).join("");
+    page(`<div class="grid9">${fronti}</div>`, { head: `${nome} · fronte ${f + 1}/${fogli}`, foot: "Stampa questo foglio fronte-retro con il successivo (capovolgi sul lato lungo)" });
+    page(`<div class="grid9">${retri}</div>`, { head: `${nome} · retro ${f + 1}/${fogli}`, foot: "Retro: si allinea al foglio precedente" });
+  }
+}
+
+/* ---------------- copertina ---------------- */
+page(`<div class="cover">
+  <h1>Zeus va in pensione</h1>
+  <div class="sub">Un gioco ibrido sugli dei dell'Olimpo · Print &amp; Play, versione di prova</div>
+  <div class="facts"><span>dai 10 anni</span><span>1–8 giocatori</span><span>circa 60 minuti</span><span>comico e didattico</span></div>
+  <div class="domicons">${Object.keys(DOMINI).map(k => `<div>${icon(k, 11)}${DOMINI[k].nome}</div>`).join("")}</div>
+  <h2>Come stampare</h2>
+  <ul>
+    <li>Formato <b>A4</b>, scala <b>100%</b> ("Dimensioni effettive"): non scegliere "Adatta alla pagina", altrimenti fronti e retri non combaciano.</li>
+    <li>Carte, schede, pedine e segnalini rendono meglio su <b>cartoncino da 160–200 g/m²</b>. La plancia va bene anche su carta normale.</li>
+    <li>Le carte sono a coppie di fogli: <b>fronte e retro</b>. Stampa fronte-retro capovolgendo sul <b>lato lungo</b>. Se la stampante non lo fa, stampa i fronti, rimetti i fogli nel vassoio e stampa i retri, oppure incolla i due fogli prima di ritagliare.</li>
+    <li>Prima di stampare tutto, prova con un solo foglio di carte per controllare l'allineamento.</li>
+  </ul>
+  <h2>Contenuto</h2>
+  <table>
+    <tr><td>4 pagine</td><td>Regolamento completo, subito dopo questa pagina</td></tr>
+    <tr><td>1 foglio</td><td>Plancia dell'Olimpo (A4 orizzontale): Armonia, calendario delle stagioni, Minacce, Riposo</td></tr>
+    <tr><td>3 fogli</td><td>12 schede degli dei (4 per foglio)</td></tr>
+    <tr><td>6 fogli</td><td>24 carte Preghiera + 3 Preghiere bianche da inventare</td></tr>
+    <tr><td>4 fogli</td><td>12 carte Eris + 6 carte Aiuto</td></tr>
+    <tr><td>4 fogli</td><td>12 carte Cameo + 3 carte Aiuto + 3 Cameo bianchi da inventare</td></tr>
+    <tr><td>2 fogli</td><td>Segnalini: Fede, Ambrosia, Vizio, Pazienza, Potere usato, Armonia, Turno</td></tr>
+    <tr><td>1 foglio</td><td>12 pedine degli dei + Automa di Efesto (da piegare) e segnaposto dell'Agorà 1–9</td></tr>
+  </table>
+  <h2>Serve anche</h2>
+  <p>Forbici (o taglierino e righello), una penna per le carte bianche. Le carte bianche servono a scuola: ogni squadra può inventare una Preghiera o un Cameo con un fatto vero della mitologia.</p>
+</div>`, { foot: "Zeus va in pensione · print & play di prova · il regolamento è nelle pagine seguenti" });
+
+/* ---------------- regolamento ---------------- */
+/* ogni blocco resta intero; le pagine si creano da sole dopo l'inserimento (vedi impagina) */
+const tab = (testa, righe) => {
+  const num = righe.every(r => /^[\d–]/.test(r[0]));
+  return `<table><tr>${testa.map(t => `<th>${t}</th>`).join("")}</tr>${righe.map(r => `<tr>${r.map((c, i) => `<td${i === 0 && num ? ' class="n"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+};
+const deiDi = k => DEI.filter(d => d.domini.includes(k)).map(d => d.nome + (d.domini[0] === d.domini[1] ? " (doppio)" : "")).join(", ");
+const REGOLE_PDF = [
+  `<h1>Regolamento</h1><p><i>Zeus va in pensione</i> · dai 10 anni · 1–8 giocatori · circa 60 minuti</p>`,
+  `<h2>La storia</h2><p>Dopo qualche millennio di regno, Zeus è stanco di fulmini, liti di famiglia e preghiere notturne. Annuncia che tra un anno andrà in pensione a pescare sull'isola di Creta e che il trono andrà al dio più amato dai mortali.</p>`,
+  `<p>C'è un problema: Eris, la dea della discordia, non è stata invitata alla festa dell'annuncio. Offesa, ha giurato di far crollare l'Olimpo nel caos. Se ci riesce, Zeus annulla tutto, resta sul trono e nessuno diventa re.</p>`,
+  `<p>I giocatori sono gli dei dell'Olimpo. Gareggiano per conquistare la Fede dei mortali, ma devono anche collaborare per tenere a bada Eris e i propri vizi.</p>`,
+  `<h2>Obiettivo del gioco</h2><p>Vince il dio con più Fede alla fine dell'anno, ma solo se l'Olimpo è ancora in piedi e se Zeus non lo considera troppo capriccioso. La partita dura 8 turni: 4 stagioni da 2 turni ciascuna. Alla fine si controllano tre condizioni, in quest'ordine:</p>`,
+  `<ol><li><b>L'Olimpo regge?</b> Se l'Armonia è scesa a 0 in qualsiasi momento, vince Eris e perdono tutti.</li><li><b>Chi è troppo capriccioso?</b> Il dio con più segnalini Vizio viene escluso: Zeus non lascerebbe mai il trono a lui.</li><li><b>Chi è il più amato?</b> Tra gli dei rimasti, vince chi ha più Fede.</li></ol>`,
+  `<p>Questo è il cuore ibrido del gioco: cedere ai vizi fa guadagnare in fretta, ma indebolisce l'Olimpo e rischia di escluderti dalla corsa al trono.</p>`,
+  `<h2>Componenti</h2>` + tab(["", "Componente", "A cosa serve"], [
+    ["1", "Plancia dell'Olimpo", "Armonia (0–12), calendario delle stagioni, Minacce, Riposo, Agorà"],
+    ["12", "Schede Dio", "potere, virtù, vizio e domini di ogni dio"],
+    ["13", "Pedine", "dove interviene ogni dio nel turno (12 dei più l'Automa di Efesto)"],
+    ["9", "Segnaposto dell'Agorà", "numerati da 1 a 9, uno per ogni Preghiera scoperta"],
+    ["24", "Carte Preghiera", "le richieste dei mortali, con un «Lo sapevi?» sul retro (più 3 bianche)"],
+    ["12", "Carte Eris", "Dispetti, Minacce e scene di Vita sull'Olimpo"],
+    ["12", "Carte Cameo", "ospiti speciali da invocare una volta sola (più 3 bianchi)"],
+    ["9", "Carte Aiuto", "il riassunto del turno, una per giocatore"],
+    ["66", "Segnalini Fede (50 da 1 e 16 da 5)", "i punti vittoria"],
+    ["50", "Segnalini Ambrosia", "l'energia per poteri e miracoli"],
+    ["30", "Segnalini Vizio", "quante volte un dio ha ceduto ai vizi"],
+    ["10", "Segnalini Pazienza", "le preghiere che aspettano da troppo"],
+    ["12", "Segnalini Potere usato", "si mettono sulla scheda quando un dio usa il potere"],
+    ["2", "Segnalini Armonia e Turno", "per la plancia"],
+  ]),
+  `<h2>I sei domini</h2><p>Ogni dio e ogni preghiera mostrano uno o più simboli di dominio:</p>` + tab(["Simbolo", "Dominio", "Dei"], Object.keys(DOMINI).map(k => [`<span style="white-space:nowrap">${icon(k, 4.2)} ${DOMINI[k].nome}</span>`, DOMINI[k].dominio, deiDi(k)])),
+  `<p>Ares ed Estia hanno un solo dominio, ma con il simbolo doppio: Ares conosce solo la guerra, Estia non esce mai di casa.</p>`,
+  `<h2>Preparazione</h2><ol><li>Apri la plancia. Metti il segnalino Turno sul turno 1 (Primavera) e il segnalino Armonia sul valore della tabella.</li><li>Mescola separatamente le carte Preghiera, Eris e Cameo e mettile coperte accanto alla plancia.</li><li>Ogni giocatore sceglie un dio (o lo pesca a caso) e prende scheda, pedina, 3 Ambrosia e 1 carta Cameo. Si parte con 0 Fede.</li><li>Scopri tante carte Preghiera quanti sono gli spazi dell'Agorà.</li><li>Leggete ad alta voce la storia. Il giocatore più giovane fa la voce di Zeus per tutta la partita.</li></ol>`,
+  tab(["Giocatori", "Agorà", "Armonia", "Vizi a fine partita"], [
+    ["1 (2 dei)", "3", "6", "perdi con più di 3 Vizi in totale"],
+    ["2", "3", "7", "ogni Vizio vale −2 Fede, nessuna esclusione"],
+    ["3", "4", "7", "escluso chi ha più Vizi"],
+    ["4", "5", "8", "escluso chi ha più Vizi"],
+    ["5", "6", "8", "escluso chi ha più Vizi"],
+    ["6", "7", "9", "escluso chi ha più Vizi"],
+    ["7", "8", "9", "escluso chi ha più Vizi"],
+    ["8", "9", "10", "escluso chi ha più Vizi"],
+  ]),
+  `<p>Con 5 o più giocatori, ogni Minaccia di Eris richiede un simbolo in più, uguale al primo del suo requisito (per esempio il Tifone diventa Spada, Spada, Spada, Onda).</p>`,
+  `<h2>Il turno di gioco</h2><p>Ogni turno è una giornata sull'Olimpo e si gioca in 5 fasi.</p><p><b>1. Alba: Eris colpisce.</b> Pesca e leggi una carta Eris. Un Dispetto o una scena di Vita sull'Olimpo si applica subito e poi si scarta. Una Minaccia si mette nello spazio Minacce e resta finché qualcuno non la sconfigge.</p>`,
+  `<p><b>2. Agorà: i mortali pregano.</b> Riempi gli spazi vuoti dell'Agorà con nuove carte Preghiera. Le preghiere rimaste dal turno prima restano al loro posto.</p>`,
+  `<p><b>3. Consiglio degli dei.</b> Parte il giocatore con meno Fede (a parità, il più giovane), poi si continua in senso orario. Si può parlare, accordarsi e promettere, ma le promesse degli dei non sono vincolanti. Ognuno mette la sua pedina:</p><ul><li>su una Preghiera, anche se ci sono già altri dei;</li><li>su una Minaccia, per difendere l'Olimpo;</li><li>sullo spazio Riposo.</li></ul>`,
+  `<p><b>4. Miracoli.</b> Si risolvono gli spazi uno alla volta, da sinistra a destra: prima le Preghiere, poi le Minacce, infine il Riposo.</p>`,
+  `<p><b>5. Tramonto.</b></p><ul><li>Ogni Preghiera che ha già un segnalino Pazienza se ne va: scartala e l'Armonia scende di 1. Le altre Preghiere rimaste ricevono un segnalino Pazienza.</li><li>Ogni Minaccia ancora attiva applica la sua penalità.</li><li>Ogni dio riprende la pedina e guadagna 1 Ambrosia (massimo 6).</li><li>Avanza il segnalino Turno. Se inizia una nuova stagione, applica il suo effetto.</li></ul>`,
+  `<p><b>In qualsiasi fase, se l'Armonia arriva a 0 la partita finisce subito e vince Eris.</b></p>`,
+  `<h2>Preghiere e miracoli</h2><p>Una Preghiera si esaudisce quando gli dei presenti raggiungono la forza richiesta in ogni dominio indicato. Su ogni carta ci sono:</p><ul><li><b>chi prega e cosa chiede</b>, per esempio «I pescatori del Pireo chiedono il mare calmo»;</li><li><b>il requisito</b>: i simboli da coprire, per esempio Onda Onda Civetta (forza 2 in Mare e 1 in Sapere);</li><li><b>la ricompensa</b>: la Fede guadagnata, da 2 a 6;</li><li><b>la stella</b> (solo su alcune carte): chi la esaudisce pesca anche una carta Cameo;</li><li><b>Lo sapevi?</b>: sul retro, un fatto vero della mitologia.</li></ul>`,
+  `<p><b>Come si calcola la forza:</b></p><ul><li>Ogni simbolo sulla scheda del dio vale 1 forza nel suo dominio. Un simbolo doppio vale 2.</li><li>Ogni Ambrosia spesa aggiunge 1 forza in un dominio che il dio possiede già. Con 2 Ambrosia, invece, si ottiene 1 forza in un dominio che il dio non possiede: costa il doppio, ma nessuna Preghiera è impossibile.</li><li>Poteri, virtù e Cameo possono cambiare la forza, come scritto sulle carte.</li></ul>`,
+  `<p><b>Esito:</b></p>` + tab(["Situazione", "Cosa succede"], [
+    ["Un dio da solo raggiunge il requisito", "prende tutta la Fede della carta"],
+    ["Più dei insieme lo raggiungono (miracolo congiunto)", "ognuno prende metà Fede arrotondata per eccesso e l'Armonia sale di 1"],
+    ["Il requisito non è raggiunto", "nessuno spende nulla, la Preghiera resta nell'Agorà e gli dei tornano a casa a mani vuote"],
+  ]),
+  `<p>Le Preghiere esaudite si scartano. Quando il mazzo finisce, si rimescolano gli scarti.</p><p><b>Riposo.</b> Il dio sullo spazio Riposo guadagna 2 Ambrosia. Anche gli dei hanno bisogno di un pisolino.</p>`,
+  `<h2>Poteri, virtù e vizi</h2><p>Ogni scheda Dio ha tre capacità che funzionano in modo diverso.</p>` + tab(["", "Quando", "Costo", "Effetto"], [
+    ["<b>Potere</b>", "una volta per stagione, nella fase scritta sulla scheda", "l'Ambrosia indicata; poi metti il segnalino Potere usato", "un grande vantaggio, legato al mito del dio"],
+    ["<b>Virtù</b>", "sempre attiva, quando si verifica la condizione", "nessuno", "un piccolo premio a chi gioca «nel personaggio»"],
+    ["<b>Vizio</b>", "quando si verifica la condizione, se il giocatore vuole", "1 Vizio e −1 Armonia", "un vantaggio personale immediato, spesso a danno degli altri"],
+  ]),
+  `<p><b>Cedere al vizio.</b> Quando la condizione del vizio si verifica, il giocatore sceglie: resistere (non succede nulla) o cedere. Se cede, applica l'effetto, prende 1 segnalino Vizio, abbassa l'Armonia di 1 e recita ad alta voce la battuta del vizio scritta sulla scheda.</p>`,
+  `<p><b>Le tentazioni di Eris.</b> Alcune carte Eris obbligano un dio a cedere al suo vizio. Per resistere bisogna pagare 2 Ambrosia.</p><p>All'inizio di ogni nuova stagione, tutti i segnalini Potere usato tornano nella riserva.</p>`,
+  `<p><b>Le carte Cameo.</b> Si tengono in mano, al massimo 2. Ognuna si gioca nel momento scritto sulla carta, pagando l'Ambrosia indicata, e poi si scarta. Si ottengono esaudendo Preghiere con la stella o sconfiggendo Minacce.</p>`,
+  `<h2>Armonia dell'Olimpo ed Eris</h2><p>L'Armonia è la salute comune dell'Olimpo: va da 0 a 12 e appartiene a tutti i giocatori.</p>` + tab(["Scende quando", "Sale quando"], [
+    ["un dio cede al suo vizio (−1)", "un miracolo congiunto riesce (+1)"],
+    ["una Preghiera se ne va dopo due tramonti (−1)", "una Minaccia viene sconfitta (+1, o quanto scritto sulla carta)"],
+    ["una Minaccia attiva colpisce al tramonto", "una virtù o un Cameo lo dicono"],
+    ["una carta Eris lo dice", ""],
+  ]) + `<p>L'Armonia non può superare 12. Se arriva a 0, vince Eris e perdono tutti.</p>`,
+  `<p><b>Le carte Eris sono di tre tipi:</b></p><ul><li><b>Dispetto</b>: un guaio immediato, per esempio la Mela d'oro «alla più bella» che fa litigare le dee.</li><li><b>Minaccia</b>: un pericolo che resta sulla plancia finché non viene sconfitto. Indica la forza richiesta e la penalità che infligge a ogni tramonto.</li><li><b>Vita sull'Olimpo</b>: una scena comica di tutti i giorni, per esempio Ermes che consegna la posta sbagliata.</li></ul>`,
+  `<p><b>Sconfiggere una Minaccia.</b> Gli dei che hanno messo la pedina sulla Minaccia sommano la forza con le stesse regole delle Preghiere. Se la raggiungono, la Minaccia si scarta, l'Armonia sale e ogni difensore guadagna 2 Fede e pesca 1 Cameo. Difendere l'Olimpo rende meno di una Preghiera, ma senza difensori l'Olimpo crolla.</p>`,
+  `<h2>Le stagioni</h2><p>L'anno ha 4 stagioni da 2 turni. Ogni stagione cambia una regola, e ogni cambio racconta un mito.</p>` + tab(["Turni", "Stagione e mito", "Effetto"], [
+    ["1–2", "<b>Primavera</b>: Persefone torna sulla Terra e Demetra fa rifiorire i campi", "all'inizio della stagione ogni dio guadagna 1 Ambrosia"],
+    ["3–4", "<b>Estate</b>: la stagione in cui i Greci andavano per mare", "le Preghiere con l'Onda danno 1 Fede in più"],
+    ["5–6", "<b>Autunno</b>: la vendemmia e le feste in onore di Dioniso", "le Preghiere con il Cuore danno 1 Fede in più"],
+    ["7–8", "<b>Inverno</b>: Persefone scende nel regno di Ade e Demetra, triste, lascia la terra spoglia", "le Preghiere con la Spiga richiedono 1 forza in più; il potere di Demetra costa 1 Ambrosia in più"],
+  ]),
+  `<h2>Fine della partita</h2><p>La partita finisce dopo il tramonto dell'8° turno, oppure subito se l'Armonia arriva a 0.</p><ol><li><b>Armonia a 0:</b> vince Eris. Chi fa la voce di Zeus annuncia: «Basta, resto io. E siete tutti in punizione per mille anni.»</li><li><b>Esclusione del più capriccioso:</b> il dio con più segnalini Vizio non può vincere. Se più dei sono a pari merito, sono esclusi tutti. Se tutti hanno lo stesso numero di Vizi, nessuno è escluso. Con 2 giocatori non c'è esclusione: ogni Vizio vale invece −2 Fede.</li><li><b>Il nuovo re:</b> tra gli dei rimasti vince chi ha più Fede. In caso di parità vince chi ha meno Vizi; se c'è ancora parità, chi ha più Ambrosia.</li></ol>`,
+  `<p><b>Il discorso di Zeus.</b> Chi fa la voce di Zeus legge il discorso finale e completa i vuoti:</p><p class="zeus">«Mortali e immortali, dopo un anno di … miracoli e … capricci, lascio il trono a …, che si è distinto per … . Io vado a pescare. Non chiamatemi.»</p>`,
+  `<h2>Modalità solitario</h2><p>In solitario controlli due dei contro Eris e devi convincere Zeus con la Fede di entrambi.</p><ul><li><b>Preparazione:</b> scegli 2 dei con domini diversi. Agorà con 3 spazi, Armonia iniziale 6.</li><li><b>Gioco:</b> le regole sono quelle normali. Ogni turno piazzi entrambe le pedine, nell'ordine che preferisci. Se i tuoi due dei esaudiscono insieme una Preghiera, è un miracolo congiunto.</li><li><b>Eris si arrabbia:</b> in Autunno e in Inverno, all'Alba si pescano 2 carte Eris invece di 1.</li><li><b>Fine partita:</b> perdi se l'Armonia arriva a 0 o se hai più di 3 Vizi in totale. Altrimenti somma la Fede dei due dei.</li></ul>`,
+  tab(["Fede totale", "Risultato"], [
+    ["meno di 35", "Zeus resta sul trono: «Ripassate tra mille anni.»"],
+    ["da 35 a 44", "vittoria: uno dei tuoi dei diventa re dell'Olimpo"],
+    ["45 o più", "trionfo: i mortali vi dedicano un tempio a testa"],
+  ]),
+  `<h2>Varianti</h2><p><b>A squadre, per la scuola.</b> Una classe si divide in un massimo di 8 squadre da 3 o 4 alunni; ogni squadra è un dio. Dentro la squadra ci sono quattro ruoli, che cambiano a ogni stagione:</p>` + tab(["Ruolo", "Compito"], [
+    ["Portavoce", "parla per la squadra nel Consiglio degli dei"],
+    ["Tesoriere", "tiene i conti di Fede e Ambrosia"],
+    ["Mitografo", "legge ad alta voce i «Lo sapevi?» delle carte esaudite"],
+    ["Voce del dio", "recita le battute di virtù e vizi"],
+  ]) + `<p>Con 3 alunni per squadra, il Tesoriere fa anche la Voce del dio. L'insegnante fa Zeus e guida il turno.</p>`,
+  `<p><b>Il quiz dell'Oracolo</b> (consigliato a scuola). Alla fine di ogni stagione, Zeus fa una domanda a ogni squadra su uno dei «Lo sapevi?» letti nella stagione. Una risposta giusta vale 1 Fede.</p>`,
+  `<p><b>Famiglia con bambini più piccoli.</b> Armonia iniziale +2 e nessuna esclusione per i Vizi: ogni Vizio vale −1 Fede a fine partita.</p><p><b>Partita breve (circa 40 minuti).</b> Si giocano 6 turni: Primavera, Estate e Inverno, saltando l'Autunno.</p>`,
+  `<h2>Riepilogo del turno</h2>` + tab(["Fase", "Cosa si fa"], [
+    ["<b style=\"white-space:nowrap\">1. Alba</b>", "si pesca 1 carta Eris (2 in solitario, in Autunno e Inverno)"],
+    ["<b style=\"white-space:nowrap\">2. Agorà</b>", "si riempiono gli spazi vuoti con nuove Preghiere"],
+    ["<b style=\"white-space:nowrap\">3. Consiglio</b>", "a turno, dal dio con meno Fede, si mette la pedina su Preghiera, Minaccia o Riposo"],
+    ["<b style=\"white-space:nowrap\">4. Miracoli</b>", "da sinistra a destra: Preghiere, poi Minacce, infine Riposo"],
+    ["<b style=\"white-space:nowrap\">5. Tramonto</b>", "Pazienza alle Preghiere, penalità delle Minacce, +1 Ambrosia a tutti, avanza il turno"],
+  ]) + `<p>Le 5 fasi si ripetono per 8 turni. Se l'Armonia arriva a 0, in qualsiasi momento, vince Eris.</p>`,
+];
+page(`<div class="reg" data-reg></div>`, { head: "Regolamento", foot: "Zeus va in pensione · Regolamento" });
+
+/* ---------------- plancia ---------------- */
+const avvio = { 6: "solitario", 7: "2–3 gioc.", 8: "4–5 gioc.", 9: "6–7 gioc.", 10: "8 gioc." };
+page(`<div class="plancia">
+  <div class="ptitle"><h1>L'OLIMPO</h1><span>Zeus va in pensione · plancia di gioco</span></div>
+  <div class="sec"><h3>Armonia dell'Olimpo · il segnalino parte dal valore indicato per il vostro numero di giocatori</h3>
+    <div class="track">${Array.from({ length: 13 }, (_, i) => `<div class="tcell"><div class="tcirc" style="${i === 0 ? "background:#fbeaea;border-color:#a23232;color:#a23232" : i >= 10 ? "background:#eef6ee" : ""}">${i}</div><small>${i === 0 ? "<b style='color:#a23232'>vince Eris</b>" : (avvio[i] ? "avvio:<br>" + avvio[i] : "")}</small></div>`).join("")}</div>
+  </div>
+  <div class="sec"><h3>Calendario · avanza il segnalino Turno a ogni Tramonto</h3>
+    <div class="cal">${STAGIONI.map(s => `<div class="stag"><b>${s.nome}</b><div class="tn">${s.turni.map(t => `<div>${t}</div>`).join("")}</div><p>${s.effetto}</p></div>`).join("")}</div>
+  </div>
+  <div class="bottom">
+    <div class="sec"><h3>Minacce di Eris</h3><div style="display:flex;gap:3mm"><div class="outline">Minaccia</div><div class="outline">Minaccia</div></div></div>
+    <div class="sec"><h3>Riposo</h3><div class="riposo"><b>Riposo</b><span style="font-size:9pt;margin-top:2mm">+2 Ambrosia</span><span style="font-size:7pt;margin-top:6mm;padding:0 4mm">Anche gli dei hanno bisogno di un pisolino.</span></div></div>
+    <div class="agora"><h3 class="sec" style="font-size:7pt;letter-spacing:.16em;text-transform:uppercase;color:#8b6b3d;margin:0 0 2mm">Agorà</h3>
+      Metti i segnaposto 1–9 in fila accanto alla plancia, tanti quanti indicati per il vostro numero di giocatori, e una carta Preghiera sotto ciascuno.
+      <p style="margin:2mm 0 0">Spazi dell'Agorà: 1 gioc. 3 · 2 gioc. 3 · 3 gioc. 4 · 4 gioc. 5 · 5 gioc. 6 · 6 gioc. 7 · 7 gioc. 8 · 8 gioc. 9</p>
+      <p style="margin:2mm 0 0">Con 5 o più giocatori ogni Minaccia richiede un simbolo in più, uguale al primo del suo requisito.</p>
+      <p style="margin:2mm 0 0"><b>Fine partita:</b> dopo l'8° turno. Escluso il dio con più Vizi (con 2 giocatori: −2 Fede per Vizio). Vince chi ha più Fede.</p>
+    </div>
+  </div>
+</div>`, { land: true });
+
+/* ---------------- schede dei ---------------- */
+function scheda(d) {
+  const dom = d.domini[0] === d.domini[1] ? [d.domini[0], d.domini[0]] : d.domini;
+  const domTxt = d.domini[0] === d.domini[1] ? `${DOMINI[d.domini[0]].nome} doppio (${DOMINI[d.domini[0]].dominio})` : d.domini.map(k => `${DOMINI[k].nome} (${DOMINI[k].dominio})`).join(" · ");
+  return `<div class="scheda">
+    <div class="shead" style="background:${d.colore}"><div class="nm">${d.nome}</div><div class="tt">${esc(d.titolo)}</div>
+      <div class="dom">${dom.map(k => icon(k, 9)).join("")}</div></div>
+    <div class="sbody">
+      <div class="sdom"><b>Domini:</b> ${domTxt}</div>
+      <div class="blk pot" style="border-color:${d.colore}"><div class="ptxt"><h4 style="color:${d.colore}">Potere <em>${esc(d.potere.nome)}</em></h4>
+        <div class="meta" style="margin-bottom:.8mm">Una volta per stagione · fase: <b>${d.potere.fase}</b> · costo: <b>${d.potere.costo}</b> Ambrosia</div>${esc(d.potere.testo)}</div>
+        <div class="ptok">metti qui<br>il segnalino<br>Potere usato</div></div>
+      <div class="blk vir"><h4 style="color:#3f7a4f">Virtù <em>${esc(d.virtu.nome)}</em></h4>${esc(d.virtu.testo)}</div>
+      <div class="blk viz"><h4 style="color:#a23232">Vizio <em>${esc(d.vizio.nome)}</em></h4>${esc(d.vizio.testo)}
+        <div class="bat">«${esc(d.vizio.battuta)}»</div>
+        <div class="meta" style="margin-top:.8mm">Se cedi: +1 segnalino Vizio, −1 Armonia e recita la battuta.</div></div>
+      <div class="blk sap"><b>Lo sapevi?</b> ${esc(d.sapevi)}</div>
+    </div></div>`;
+}
+for (let f = 0; f < 3; f++)
+  page(`<div class="grid4">${DEI.slice(f * 4, f * 4 + 4).map(scheda).join("")}</div>`, { head: `Schede degli dei · ${f + 1}/3`, foot: "Ritaglia lungo i bordi" });
+
+/* ---------------- carte ---------------- */
+fogliCarte([
+  ...PREGHIERE.map(p => [prgFront(p), retro("prg", "Preghiera n. " + p.n, p.sapevi, p.chi)]),
+  ...[1, 2, 3].map(() => [prgVuota(), retroVuoto("prg", "Preghiera")]),
+], "Carte Preghiera");
+
+fogliCarte([
+  ...ERIS.map(e => [erisFront(e), retro("eris", "Eris · " + e.tipo, e.sapevi, e.nome)]),
+  ...Array.from({ length: 6 }, () => [aiutoFront(), aiutoBack()]),
+], "Carte Eris e Aiuto");
+
+fogliCarte([
+  ...CAMEO.map(c => [camFront(c), retro("cam", "Cameo", c.sapevi, c.nome)]),
+  ...Array.from({ length: 3 }, () => [aiutoFront(), aiutoBack()]),
+  ...[1, 2, 3].map(() => [camVuota(), retroVuoto("cam", "Cameo")]),
+], "Carte Cameo e Aiuto");
+
+/* ---------------- segnalini ---------------- */
+const tok = (bg, v, l, ic) => `<div class="tok"><div style="background:${bg}">${ic ? icon(ic, 7) : ""}${v ? `<span class="v">${v}</span>` : ""}<span class="l">${l}</span></div></div>`;
+const rip = (n, html) => Array.from({ length: n }, () => html).join("");
+page(`<div class="tokgrid">
+  ${rip(50, tok(EXTRA.fede.colore, "1", "Fede"))}
+  ${rip(16, tok("#8a6508", "5", "Fede"))}
+  ${rip(50, tok(EXTRA.ambrosia.colore, "", "Ambrosia", "ambrosia"))}
+  ${tok("#3f7a4f", "", "Armonia", "stella")}
+</div>`, { head: "Segnalini · 1/2", foot: "50 Fede da 1 · 16 Fede da 5 · 50 Ambrosia · 1 Armonia" });
+page(`<div class="tokgrid">
+  ${rip(30, tok(EXTRA.vizio.colore, "", "Vizio", "vizio"))}
+  ${rip(10, tok(EXTRA.pazienza.colore, "", "Pazienza", "pazienza"))}
+  ${rip(12, tok(EXTRA.potere.colore, "", "Potere usato", "potere"))}
+  ${tok("#34495e", "", "Turno", "fede")}
+</div>`, { head: "Segnalini · 2/2", foot: "30 Vizio · 10 Pazienza · 12 Potere usato · 1 Turno" });
+
+/* ---------------- pedine ---------------- */
+const tent = (nome, ics, col) => `<div class="tent" style="background:${col}">
+  <div class="half up"><span class="nm">${nome}</span><span class="ics">${ics}</span></div>
+  <div class="half"><span class="nm">${nome}</span><span class="ics">${ics}</span></div></div>`;
+page(`<div class="tents">${DEI.map(d => tent(d.nome, d.domini.map(k => icon(k, 7)).join(""), d.colore)).join("")}${tent("Automa", icon("spada", 7) + icon("civetta", 7), "#b08d2c")}</div>
+  <div class="segn">${Array.from({ length: 9 }, (_, i) => `<div>${i + 1}<small>AGORÀ</small></div>`).join("")}</div>`,
+  { head: "Pedine e segnaposto", foot: "Pedine: ritaglia, piega a metà lungo la linea tratteggiata e appoggia a tenda. L'Automa è di Efesto." });
+
+document.getElementById("out").innerHTML = pagine.join("");
+
+/* impagina il regolamento: riempie due colonne per pagina e crea pagine nuove finché servono */
+(function impagina() {
+  let box = document.querySelector("[data-reg]");
+  const prima = box.closest(".page"), modello = prima.cloneNode(true);
+  modello.querySelector("[data-reg]").innerHTML = "";
+  const fogli = [prima];
+  for (const html of REGOLE_PDF) {
+    const b = document.createElement("div");
+    b.className = "blocco"; b.innerHTML = html;
+    box.appendChild(b);
+    if (box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1) {
+      box.removeChild(b);
+      const nuova = modello.cloneNode(true);
+      fogli[fogli.length - 1].after(nuova); fogli.push(nuova);
+      box = nuova.querySelector("[data-reg]");
+      box.appendChild(b);
+    }
+  }
+  fogli.forEach((f, i) => f.querySelector(".phead").textContent = `Regolamento · ${i + 1}/${fogli.length}`);
+})();
+
+/* anteprima di una sola pagina: print-and-play.html#p3 ; controllo dei testi che escono dai bordi: #controllo */
+const h = location.hash;
+if (/^#p\d+$/.test(h)) {
+  const n = +h.slice(2);
+  document.querySelectorAll(".page").forEach((p, i) => { if (i + 1 !== n) p.style.display = "none"; else p.style.margin = "0"; });
+}
+if (h === "#controllo") {
+  const out = [];
+  document.querySelectorAll(".page").forEach((p, i) => p.querySelectorAll(".card, .scheda, .plancia, .tent, .bframe, .sbody, .reg").forEach(el => {
+    if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)
+      out.push(`pagina ${i + 1}: ${el.className} "${(el.querySelector(".ctitle, .nm, .bref") || {}).textContent || ""}" ${el.scrollHeight}>${el.clientHeight}`);
+  }));
+  document.body.insertAdjacentHTML("afterbegin", `<pre id="controllo">PAGINE ${document.querySelectorAll(".page").length}\n${out.join("\n") || "nessun testo fuori dai bordi"}</pre>`);
+}
+</script>
+</body>
+</html>
